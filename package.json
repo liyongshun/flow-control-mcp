@@ -1,0 +1,33 @@
+{
+  "name": "flow-mcp",
+  "version": "0.1.0",
+  "description": "Business control primitive MCP server for workflow agent runtimes.",
+  "type": "module",
+  "bin": {
+    "flow-mcp": "./dist/index.mjs"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
+    "test": "vitest run tests/unit",
+    "test:integration": "npm run build && vitest run tests/integration",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "typescript": "6.0.3",
+    "vitest": "4.1.9"
+  }
+}
