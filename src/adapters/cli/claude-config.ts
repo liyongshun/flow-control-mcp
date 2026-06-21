@@ -1,6 +1,6 @@
 import { SERVER_NAME } from "../../version.js";
 
-const PORTABLE_FLOW_MCP_COMMAND = "flow-mcp";
+const PORTABLE_FLOW_CONTROL_MCP_COMMAND = SERVER_NAME;
 const FLOW_MCP_REQ_PATH_PLACEHOLDER = "${FLOW_MCP_REQ_PATH}";
 
 export interface ClaudeMcpServerConfig {
@@ -12,9 +12,7 @@ export interface ClaudeMcpServerConfig {
 }
 
 export interface ClaudeMcpConfig {
-  readonly mcpServers: {
-    readonly "flow-mcp": ClaudeMcpServerConfig;
-  };
+  readonly mcpServers: Record<typeof SERVER_NAME, ClaudeMcpServerConfig>;
 }
 
 export function buildClaudeConfig(reqPath?: string): ClaudeMcpConfig {
@@ -23,7 +21,7 @@ export function buildClaudeConfig(reqPath?: string): ClaudeMcpConfig {
   return {
     mcpServers: {
       [SERVER_NAME]: {
-        command: PORTABLE_FLOW_MCP_COMMAND,
+        command: PORTABLE_FLOW_CONTROL_MCP_COMMAND,
         args: [],
         env: {
           FLOW_MCP_REQ_PATH:

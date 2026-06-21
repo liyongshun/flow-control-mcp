@@ -1,4 +1,5 @@
 import type { AbortInput, FinishInput, PauseInput, ResumeInput, RewindInput, RewindToInput } from "./schemas.js";
+import type { SERVER_NAME } from "../version.js";
 
 export type FlowCommand = "finish" | "pause" | "resume" | "rewind" | "abort";
 export type FlowToolName = `flow.${FlowCommand}`;
@@ -39,7 +40,7 @@ export interface BusinessControl {
 
 export interface FlowReceipt {
   readonly ok: true;
-  readonly server: "flow-mcp";
+  readonly server: typeof SERVER_NAME;
   readonly command: FlowToolName;
   readonly state: BusinessControlState;
   readonly runId: string;

@@ -1,21 +1,26 @@
 {
-  "name": "flow-mcp",
+  "name": "flow-control-mcp",
   "version": "0.1.0",
   "description": "Business control primitive MCP server for workflow agent runtimes.",
   "type": "module",
   "bin": {
-    "flow-mcp": "./dist/index.mjs"
+    "flow-control-mcp": "./dist/index.mjs"
   },
   "files": [
     "dist",
     "docs",
+    "!docs/superpowers/**",
+    "scripts",
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
     "test": "vitest run tests/unit",
     "test:integration": "npm run build && vitest run tests/integration",
+    "pack:default": "npm pack",
+    "pack:bundled": "node scripts/pack.mjs --include-deps",
     "prepack": "npm run build"
   },
   "engines": {

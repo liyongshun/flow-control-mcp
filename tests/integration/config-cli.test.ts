@@ -19,7 +19,7 @@ describe("config CLI", () => {
     expect(result.status).toBe(0);
     const config = JSON.parse(result.stdout) as {
       mcpServers: {
-        "flow-mcp": {
+        "flow-control-mcp": {
           command: string;
           args: string[];
           env: { FLOW_MCP_REQ_PATH: string };
@@ -27,9 +27,9 @@ describe("config CLI", () => {
       };
     };
 
-    expect(config.mcpServers["flow-mcp"].command).toBe("flow-mcp");
-    expect(config.mcpServers["flow-mcp"].args).toEqual([]);
-    expect(config.mcpServers["flow-mcp"].env.FLOW_MCP_REQ_PATH).toBe(reqDir);
+    expect(config.mcpServers["flow-control-mcp"].command).toBe("flow-control-mcp");
+    expect(config.mcpServers["flow-control-mcp"].args).toEqual([]);
+    expect(config.mcpServers["flow-control-mcp"].env.FLOW_MCP_REQ_PATH).toBe(reqDir);
   });
 
   it("prints portable placeholder when req-path is omitted", () => {
@@ -41,7 +41,7 @@ describe("config CLI", () => {
     expect(result.status).toBe(0);
     const config = JSON.parse(result.stdout) as {
       mcpServers: {
-        "flow-mcp": {
+        "flow-control-mcp": {
           command: string;
           args: string[];
           env: { FLOW_MCP_REQ_PATH: string };
@@ -49,14 +49,14 @@ describe("config CLI", () => {
       };
     };
 
-    expect(config.mcpServers["flow-mcp"].command).toBe("flow-mcp");
-    expect(config.mcpServers["flow-mcp"].args).toEqual([]);
-    expect(config.mcpServers["flow-mcp"].env.FLOW_MCP_REQ_PATH).toBe("${FLOW_MCP_REQ_PATH}");
+    expect(config.mcpServers["flow-control-mcp"].command).toBe("flow-control-mcp");
+    expect(config.mcpServers["flow-control-mcp"].args).toEqual([]);
+    expect(config.mcpServers["flow-control-mcp"].env.FLOW_MCP_REQ_PATH).toBe("${FLOW_MCP_REQ_PATH}");
   });
 });
 
 async function createReqDir(): Promise<string> {
-  const reqDir = await mkdtemp(path.join(os.tmpdir(), "flow-mcp-config-"));
+  const reqDir = await mkdtemp(path.join(os.tmpdir(), "flow-control-mcp-config-"));
   const runsDir = path.join(reqDir, ".runs");
   await mkdir(runsDir);
   await writeFile(

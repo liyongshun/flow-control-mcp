@@ -1,6 +1,6 @@
 import { open, readFile, rename } from "node:fs/promises";
 import path from "node:path";
-import { ERROR_CODES, FlowMcpError, getNodeErrorCode, toFlowMcpError } from "../../errors.js";
+import { ERROR_CODES, FlowControlMcpError, getNodeErrorCode, toFlowControlMcpError } from "../../errors.js";
 import { isJsonObject } from "../../domain/json.js";
 import type { JsonObject } from "../../domain/types.js";
 import { bestEffortUnlink, retryTransientFileOperation } from "./file-lock.js";
@@ -22,14 +22,14 @@ export class StateJsonFile {
         return {};
       }
 
-      throw new FlowMcpError(ERROR_CODES.STATE_INVALID, "State file is not valid JSON.", {
+      throw new FlowControlMcpError(ERROR_CODES.STATE_INVALID, "State file is not valid JSON.", {
         cause: error,
         details: { path: this.filePath }
       });
     }
 
     if (!isJsonObject(parsedJson)) {
-      throw new FlowMcpError(ERROR_CODES.STATE_INVALID, "State file must contain a JSON object.", {
+      throw new FlowControlMcpError(ERROR_CODES.STATE_INVALID, "State file must contain a JSON object.", {
         details: { path: this.filePath }
       });
     }
@@ -57,8 +57,8 @@ export class StateJsonFile {
       await bestEffortFsyncDirectory(path.dirname(this.filePath));
     } catch (error) {
       await bestEffortUnlink(tmpPath);
-      throw new FlowMcpError(ERROR_CODES.WRITE_FAILED, "Failed to atomically write state.json.", {
-        cause: toFlowMcpError(error),
+      throw new FlowControlMcpError(ERROR_CODES.WRITE_FAILED, "Failed to atomically write state.json.", {
+        cause: toFlowControlMcpError(error),
         details: { path: this.filePath }
       });
     }

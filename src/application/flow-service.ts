@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { FlowCommand, FlowInputByCommand, FlowPaths, FlowReceipt } from "../domain/types.js";
-import { toFlowMcpError } from "../errors.js";
+import { toFlowControlMcpError } from "../errors.js";
 import { StderrJsonLogger, type FlowLogger } from "../log.js";
 import { resolveFlowPaths } from "../paths.js";
 import { StateStore, type StateStoreOptions } from "../state-store.js";
@@ -63,7 +63,7 @@ export class FlowService {
 
       return receipt;
     } catch (error) {
-      const flowError = toFlowMcpError(error);
+      const flowError = toFlowControlMcpError(error);
       this.logger.event("error", "flow_command_failed", {
         operationId,
         command: `flow.${command}`,

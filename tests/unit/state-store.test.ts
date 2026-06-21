@@ -1,8 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { FlowMcpError } from "../../src/errors.js";
-import { executeFlowCommand } from "../../src/flow-mcp.js";
+import { executeFlowCommand } from "../../src/flow-control-mcp.js";
 import { NoopLogger } from "../../src/log.js";
 import type { BusinessControl } from "../../src/types.js";
 import { createReqDir, flowEnv } from "./helpers.js";

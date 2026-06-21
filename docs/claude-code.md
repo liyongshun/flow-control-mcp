@@ -1,22 +1,22 @@
-# Claude Code 接入 flow-mcp
+# Claude Code 接入 flow-control-mcp
 
 ## 最短路径
 
 安装后直接生成配置：
 
 ```bash
-flow-mcp config claude --json
+flow-control-mcp config claude --json
 ```
 
 Windows PowerShell：
 
 ```powershell
-flow-mcp config claude --json
+flow-control-mcp config claude --json
 ```
 
 该命令会自动填入：
 
-- `command: "flow-mcp"`
+- `command: "flow-control-mcp"`
 - `args: []`
 - `FLOW_MCP_REQ_PATH: "${FLOW_MCP_REQ_PATH}"`
 
@@ -24,32 +24,32 @@ flow-mcp config claude --json
 
 ## 原则
 
-Claude Code 或类似 Runtime 应通过可移植命令 `flow-mcp` 启动 server。
+Claude Code 或类似 Runtime 应通过可移植命令 `flow-control-mcp` 启动 server。
 
 不要使用：
 
 ```bash
-npx flow-mcp
+npx flow-control-mcp
 node dist/index.mjs
 ```
 
-原因：`npx` 可能临时拉取版本，`node dist/index.mjs` 依赖用户本机绝对路径。`flow-mcp` 由安装过程提供，配置可跨用户迁移。
+原因：`npx` 可能临时拉取版本，`node dist/index.mjs` 依赖用户本机绝对路径。`flow-control-mcp` 由安装过程提供，配置可跨用户迁移。
 
 ## 确认安装
 
 Linux/macOS：
 
 ```bash
-flow-mcp --version
+flow-control-mcp --version
 ```
 
 Windows PowerShell：
 
 ```powershell
-flow-mcp --version
+flow-control-mcp --version
 ```
 
-如果启动时报 `FLOW_NODE_VERSION_UNSUPPORTED`，说明当前 `flow-mcp` 命令实际使用的 Node 低于 20。请调整安装环境或 Runtime PATH。
+如果启动时报 `FLOW_NODE_VERSION_UNSUPPORTED`，说明当前 `flow-control-mcp` 命令实际使用的 Node 低于 20。请调整安装环境或 Runtime PATH。
 
 ## 本地构建
 
@@ -70,17 +70,17 @@ node dist/index.mjs --version
 Linux/macOS：
 
 ```bash
-claude mcp add flow-mcp \
+claude mcp add flow-control-mcp \
   -e FLOW_MCP_REQ_PATH=/absolute/request/path \
-  -- flow-mcp
+  -- flow-control-mcp
 ```
 
 Windows PowerShell：
 
 ```powershell
-claude mcp add flow-mcp `
+claude mcp add flow-control-mcp `
   -e FLOW_MCP_REQ_PATH=C:\absolute\request\path `
-  -- flow-mcp
+  -- flow-control-mcp
 ```
 
 `--` 后面的内容才是 MCP Server 启动命令。
@@ -92,8 +92,8 @@ Linux/macOS：
 ```json
 {
   "mcpServers": {
-    "flow-mcp": {
-      "command": "flow-mcp",
+    "flow-control-mcp": {
+      "command": "flow-control-mcp",
       "args": [],
       "env": {
         "FLOW_MCP_REQ_PATH": "${FLOW_MCP_REQ_PATH}"
@@ -108,8 +108,8 @@ Windows：
 ```json
 {
   "mcpServers": {
-    "flow-mcp": {
-      "command": "flow-mcp",
+    "flow-control-mcp": {
+      "command": "flow-control-mcp",
       "args": [],
       "env": {
         "FLOW_MCP_REQ_PATH": "${FLOW_MCP_REQ_PATH}"
@@ -123,7 +123,7 @@ Windows：
 
 ```bash
 claude mcp list
-claude mcp get flow-mcp
+claude mcp get flow-control-mcp
 ```
 
 在 Claude Code 会话内执行：
@@ -145,7 +145,7 @@ claude mcp get flow-mcp
 先运行：
 
 ```bash
-flow-mcp doctor --req-path /absolute/request/path --json
+flow-control-mcp doctor --req-path /absolute/request/path --json
 ```
 
 重点看：
@@ -158,7 +158,7 @@ flow-mcp doctor --req-path /absolute/request/path --json
 ## 常见故障
 
 `FLOW_NODE_VERSION_UNSUPPORTED`：
-`flow-mcp` 命令实际使用了低版本 Node。请调整全局安装环境或 Runtime PATH。
+`flow-control-mcp` 命令实际使用了低版本 Node。请调整全局安装环境或 Runtime PATH。
 
 `FLOW_ENV_MISSING`：
 缺少 `FLOW_MCP_REQ_PATH`。检查 Claude Code MCP env 配置。

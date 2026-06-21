@@ -1,4 +1,4 @@
-import { ERROR_CODES, FlowMcpError } from "../errors.js";
+import { ERROR_CODES, FlowControlMcpError } from "../errors.js";
 import type { ControlContext } from "./schemas.js";
 import type {
   BusinessControl,
@@ -31,7 +31,7 @@ export function assertCommandAllowedByContext<C extends FlowCommand>(
   );
 
   if (!isAllowed) {
-    throw new FlowMcpError(
+    throw new FlowControlMcpError(
       ERROR_CODES.REWIND_TARGET_INVALID,
       `Rewind checkpoint "${rewindTo.checkpointId}" is not allowed by control-context.json.`
     );
@@ -140,7 +140,7 @@ export function getNextSeq(state: JsonObject): number {
   }
 
   if (!isJsonObject(businessControl)) {
-    throw new FlowMcpError(ERROR_CODES.STATE_INVALID, "state.json.businessControl must be a JSON object.");
+    throw new FlowControlMcpError(ERROR_CODES.STATE_INVALID, "state.json.businessControl must be a JSON object.");
   }
 
   const currentSeq = businessControl.seq;
@@ -149,7 +149,7 @@ export function getNextSeq(state: JsonObject): number {
   }
 
   if (!Number.isInteger(currentSeq) || typeof currentSeq !== "number" || currentSeq < 0) {
-    throw new FlowMcpError(ERROR_CODES.STATE_INVALID, "state.json.businessControl.seq must be a non-negative integer.");
+    throw new FlowControlMcpError(ERROR_CODES.STATE_INVALID, "state.json.businessControl.seq must be a non-negative integer.");
   }
 
   return currentSeq + 1;

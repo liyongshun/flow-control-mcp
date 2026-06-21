@@ -1,6 +1,6 @@
-# Skill 使用 flow-mcp 业务控制原语
+# Skill 使用 flow-control-mcp 业务控制原语
 
-`flow-mcp` 的 5 个工具用于 `Skill.md` 中显式交还业务控制权。
+`flow-control-mcp` 的 5 个工具用于 `Skill.md` 中显式交还业务控制权。
 
 Skill 不应让 Runtime 从最终文本里猜业务结果；需要在关键分支调用对应的 `flow.*` 工具。
 

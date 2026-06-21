@@ -4,7 +4,7 @@ import { buildClaudeConfig, formatClaudeConfig } from "./adapters/cli/claude-con
 import { formatDoctorReport, runDoctor } from "./doctor.js";
 import { startStdioServer } from "./server.js";
 import { SERVER_VERSION } from "./version.js";
-import { toFlowMcpError } from "./errors.js";
+import { toFlowControlMcpError } from "./errors.js";
 
 async function main(argv = process.argv.slice(2)): Promise<void> {
   assertSupportedNodeVersion();
@@ -59,13 +59,13 @@ function getArgValue(argv: readonly string[], name: string): string | undefined 
 }
 
 function helpText(): string {
-  return `flow-mcp ${SERVER_VERSION}
+  return `flow-control-mcp ${SERVER_VERSION}
 
 Usage:
-  flow-mcp                 Start the stdio MCP server
-  flow-mcp --version       Print version
-  flow-mcp doctor [--req-path <path>] [--json]
-  flow-mcp config claude [--req-path <path>] [--json]
+  flow-control-mcp                 Start the stdio MCP server
+  flow-control-mcp --version       Print version
+  flow-control-mcp doctor [--req-path <path>] [--json]
+  flow-control-mcp config claude [--req-path <path>] [--json]
 
 Environment:
   FLOW_MCP_REQ_PATH        Workflow request directory containing .runs/control-context.json
@@ -73,7 +73,7 @@ Environment:
 }
 
 main().catch((error) => {
-  const flowError = toFlowMcpError(error);
+  const flowError = toFlowControlMcpError(error);
   process.stderr.write(
     `${JSON.stringify({
       ts: new Date().toISOString(),

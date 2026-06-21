@@ -1,6 +1,6 @@
-# Example Skill: Business Control With flow-mcp
+# Example Skill: Business Control With flow-control-mcp
 
-Use this skill when a workflow action must return an explicit business-control signal through `flow-mcp`.
+Use this skill when a workflow action must return an explicit business-control signal through `flow-control-mcp`.
 
 ## Rules
 

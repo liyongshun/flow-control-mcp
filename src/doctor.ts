@@ -1,7 +1,7 @@
 import { readFile, stat, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { assertSupportedNodeVersion, isSupportedNodeVersion, MIN_NODE_MAJOR } from "./node-version.js";
-import { ERROR_CODES, getNodeErrorCode, toFlowMcpError } from "./errors.js";
+import { ERROR_CODES, getNodeErrorCode, toFlowControlMcpError } from "./errors.js";
 import { FLOW_MCP_REQ_PATH_ENV, resolveFlowPaths } from "./paths.js";
 import { StateStore, withStateLock } from "./state-store.js";
 import type { FlowPaths, JsonObject } from "./types.js";
@@ -19,7 +19,7 @@ export interface DoctorCheck {
 
 export interface DoctorReport {
   readonly ok: boolean;
-  readonly server: "flow-mcp";
+  readonly server: typeof SERVER_NAME;
   readonly version: string;
   readonly node: {
     readonly version: string;
@@ -64,7 +64,7 @@ export async function runDoctor(options: DoctorOptions = {}): Promise<DoctorRepo
       message: `${FLOW_MCP_REQ_PATH_ENV} resolves to ${paths.reqPath}.`
     });
   } catch (error) {
-    const flowError = toFlowMcpError(error);
+    const flowError = toFlowControlMcpError(error);
     addCheck(checks, {
       name: "req_path",
       ok: false,
@@ -132,7 +132,7 @@ async function checkContext(paths: FlowPaths, checks: DoctorCheck[]): Promise<vo
       message: `Context is valid for runId=${context.runId}, stage=${context.stage}, actionIndex=${context.actionIndex}.`
     });
   } catch (error) {
-    const flowError = toFlowMcpError(error);
+    const flowError = toFlowControlMcpError(error);
     addCheck(checks, {
       name: "control_context",
       ok: false,
@@ -177,7 +177,7 @@ async function checkState(paths: FlowPaths, checks: DoctorCheck[]): Promise<void
       message: `state.json is readable and valid at ${paths.statePath}.`
     });
   } catch (error) {
-    const flowError = toFlowMcpError(error);
+    const flowError = toFlowControlMcpError(error);
     addCheck(checks, {
       name: "state_file",
       ok: false,
@@ -189,7 +189,7 @@ async function checkState(paths: FlowPaths, checks: DoctorCheck[]): Promise<void
 }
 
 async function checkWritable(paths: FlowPaths, checks: DoctorCheck[]): Promise<void> {
-  const probePath = path.join(paths.runsDir, `.flow-mcp-doctor.${process.pid}.${Date.now()}.tmp`);
+  const probePath = path.join(paths.runsDir, `.flow-control-mcp-doctor.${process.pid}.${Date.now()}.tmp`);
   try {
     await writeFile(probePath, "ok\n", { encoding: "utf8", flag: "wx" });
     await unlink(probePath);
@@ -221,7 +221,7 @@ async function checkLock(paths: FlowPaths, checks: DoctorCheck[]): Promise<void>
       message: `State lock can be acquired and released at ${paths.lockPath}.`
     });
   } catch (error) {
-    const flowError = toFlowMcpError(error);
+    const flowError = toFlowControlMcpError(error);
     addCheck(checks, {
       name: "state_lock",
       ok: false,

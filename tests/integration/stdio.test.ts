@@ -12,7 +12,7 @@ const serverEntry = path.join(projectRoot, "dist", "index.mjs");
 describe("stdio MCP server", () => {
   it("lists five flow tools and writes state through a real stdio client", async () => {
     const reqDir = await createReqDir();
-    const client = new Client({ name: "flow-mcp-test-client", version: "0.1.0" });
+    const client = new Client({ name: "flow-control-mcp-test-client", version: "0.1.0" });
     const transport = new StdioClientTransport({
       command: process.execPath,
       args: [serverEntry],
@@ -73,7 +73,7 @@ describe("stdio MCP server", () => {
 
   it("returns a tool error for forged scheduler fields", async () => {
     const reqDir = await createReqDir();
-    const client = new Client({ name: "flow-mcp-test-client", version: "0.1.0" });
+    const client = new Client({ name: "flow-control-mcp-test-client", version: "0.1.0" });
     const transport = new StdioClientTransport({
       command: process.execPath,
       args: [serverEntry],

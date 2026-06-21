@@ -5,7 +5,7 @@ import { registerFlowTools } from "./adapters/mcp/tools.js";
 import { StderrJsonLogger } from "./log.js";
 import { SERVER_NAME, SERVER_VERSION } from "./version.js";
 
-export function createFlowMcpServer(): McpServer {
+export function createFlowControlMcpServer(): McpServer {
   const service = new FlowService();
   const server = new McpServer({
     name: SERVER_NAME,
@@ -18,7 +18,7 @@ export function createFlowMcpServer(): McpServer {
 
 export async function startStdioServer(): Promise<void> {
   const logger = new StderrJsonLogger();
-  const server = createFlowMcpServer();
+  const server = createFlowControlMcpServer();
   const transport = new StdioServerTransport();
 
   await server.connect(transport);

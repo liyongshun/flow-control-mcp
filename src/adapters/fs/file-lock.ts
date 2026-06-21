@@ -1,6 +1,6 @@
 import { open, stat, unlink } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
-import { ERROR_CODES, FlowMcpError, getNodeErrorCode } from "../../errors.js";
+import { ERROR_CODES, FlowControlMcpError, getNodeErrorCode } from "../../errors.js";
 import { SERVER_NAME } from "../../version.js";
 
 export const DEFAULT_LOCK_TIMEOUT_MS = 5_000;
@@ -95,7 +95,7 @@ async function acquireFileLock(
           continue;
         }
 
-        throw new FlowMcpError(ERROR_CODES.WRITE_FAILED, "Failed to create state write lock.", {
+        throw new FlowControlMcpError(ERROR_CODES.WRITE_FAILED, "Failed to create state write lock.", {
           cause: error,
           details: { lockPath }
         });
@@ -106,7 +106,7 @@ async function acquireFileLock(
     }
   }
 
-  throw new FlowMcpError(ERROR_CODES.WRITE_LOCK_TIMEOUT, `Timed out waiting for state write lock at ${lockPath}.`);
+  throw new FlowControlMcpError(ERROR_CODES.WRITE_LOCK_TIMEOUT, `Timed out waiting for state write lock at ${lockPath}.`);
 }
 
 async function removeStaleLockIfNeeded(lockPath: string, staleLockMs: number): Promise<void> {

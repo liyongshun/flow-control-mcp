@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 
 export async function createReqDir(context: Record<string, unknown> = {}): Promise<string> {
-  const reqDir = await mkdtemp(path.join(os.tmpdir(), "flow-mcp-test-"));
+  const reqDir = await mkdtemp(path.join(os.tmpdir(), "flow-control-mcp-test-"));
   const runsDir = path.join(reqDir, ".runs");
   await mkdir(runsDir);
   await writeFile(

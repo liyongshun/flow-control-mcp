@@ -12,7 +12,7 @@ export const ERROR_CODES = {
 
 export type FlowErrorCode = (typeof ERROR_CODES)[keyof typeof ERROR_CODES];
 
-export class FlowMcpError extends Error {
+export class FlowControlMcpError extends Error {
   readonly code: FlowErrorCode;
   readonly details?: Record<string, unknown>;
 
@@ -22,7 +22,7 @@ export class FlowMcpError extends Error {
     options: { cause?: unknown; details?: Record<string, unknown> } = {}
   ) {
     super(`[${code}] ${message}`, options.cause === undefined ? undefined : { cause: options.cause });
-    this.name = "FlowMcpError";
+    this.name = "FlowControlMcpError";
     this.code = code;
     if (options.details !== undefined) {
       this.details = options.details;
@@ -30,13 +30,13 @@ export class FlowMcpError extends Error {
   }
 }
 
-export function toFlowMcpError(error: unknown): FlowMcpError {
-  if (error instanceof FlowMcpError) {
+export function toFlowControlMcpError(error: unknown): FlowControlMcpError {
+  if (error instanceof FlowControlMcpError) {
     return error;
   }
 
   const message = error instanceof Error ? error.message : "Unknown error";
-  return new FlowMcpError(ERROR_CODES.INTERNAL_ERROR, message, { cause: error });
+  return new FlowControlMcpError(ERROR_CODES.INTERNAL_ERROR, message, { cause: error });
 }
 
 export function getNodeErrorCode(error: unknown): string | undefined {

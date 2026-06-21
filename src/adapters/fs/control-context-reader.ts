@@ -1,5 +1,5 @@
 import { readFile, stat } from "node:fs/promises";
-import { ERROR_CODES, FlowMcpError, getNodeErrorCode } from "../../errors.js";
+import { ERROR_CODES, FlowControlMcpError, getNodeErrorCode } from "../../errors.js";
 import { controlContextSchema, type ControlContext } from "../../domain/schemas.js";
 
 interface CachedContext {
@@ -27,7 +27,7 @@ export class ControlContextReader {
     try {
       parsedJson = JSON.parse(await readFile(this.contextPath, "utf8"));
     } catch (error) {
-      throw new FlowMcpError(ERROR_CODES.CONTEXT_INVALID, "Control context is not valid JSON.", {
+      throw new FlowControlMcpError(ERROR_CODES.CONTEXT_INVALID, "Control context is not valid JSON.", {
         cause: error,
         details: { path: this.contextPath }
       });
@@ -35,7 +35,7 @@ export class ControlContextReader {
 
     const result = controlContextSchema.safeParse(parsedJson);
     if (!result.success) {
-      throw new FlowMcpError(ERROR_CODES.CONTEXT_INVALID, "Control context does not match the flow-mcp contract.", {
+      throw new FlowControlMcpError(ERROR_CODES.CONTEXT_INVALID, "Control context does not match the flow-control-mcp contract.", {
         details: { issues: result.error.issues.map((issue) => issue.message) }
       });
     }
@@ -62,13 +62,13 @@ export class ControlContextReader {
       };
     } catch (error) {
       if (getNodeErrorCode(error) === "ENOENT") {
-        throw new FlowMcpError(
+        throw new FlowControlMcpError(
           ERROR_CODES.CONTEXT_NOT_FOUND,
           `Control context not found at ${this.contextPath}.`
         );
       }
 
-      throw new FlowMcpError(ERROR_CODES.CONTEXT_INVALID, "Cannot access control context.", {
+      throw new FlowControlMcpError(ERROR_CODES.CONTEXT_INVALID, "Cannot access control context.", {
         cause: error,
         details: { path: this.contextPath }
       });

@@ -1,4 +1,5 @@
 import * as z from "zod/v4";
+import { SERVER_NAME } from "../version.js";
 
 export const nonEmptyIdSchema = z.string().trim().min(1).max(256);
 export const reasonSchema = z.string().trim().min(1).max(256);
@@ -95,7 +96,7 @@ export const businessControlStateSchema = z.enum([
 export const flowReceiptOutputSchema = z
   .object({
     ok: z.literal(true),
-    server: z.literal("flow-mcp"),
+    server: z.literal(SERVER_NAME),
     command: flowToolNameSchema,
     state: businessControlStateSchema,
     runId: z.string(),
